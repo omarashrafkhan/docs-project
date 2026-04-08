@@ -1,0 +1,265 @@
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@plugin "../tailwind-plugin/tw-theme";
+@plugin "../tailwind-plugin/tw-bs-grid";
+
+:root {
+  --sl-color-accent-low: color-mix(in srgb, var(--color-primary), #000 90%);
+  --sl-color-accent: var(--color-primary);
+  --sl-color-accent-high: color-mix(in srgb, var(--color-primary), #fff 70%);
+
+  --sl-color-white: var(--color-light);
+  --sl-color-gray-1: color-mix(
+    in srgb,
+    var(--color-dark) 6%,
+    var(--color-light) 94%
+  ); /* #eeeeee */
+  --sl-color-gray-2: color-mix(
+    in srgb,
+    var(--color-dark) 24%,
+    var(--color-light) 76%
+  ); /* #c2c2c2 */
+  --sl-color-gray-3: color-mix(
+    in srgb,
+    var(--color-dark) 45%,
+    var(--color-light) 55%
+  ); /* #8b8b8b */
+  --sl-color-gray-4: color-mix(
+    in srgb,
+    var(--color-dark) 65%,
+    var(--color-light) 35%
+  ); /* #585858 */
+  --sl-color-gray-5: color-mix(
+    in srgb,
+    var(--color-dark) 78%,
+    var(--color-light) 22%
+  ); /* #383838 */
+  --sl-color-gray-6: color-mix(
+    in srgb,
+    var(--color-dark) 85%,
+    var(--color-light) 15%
+  ); /* #272727 */
+
+  /* color-dark: #040404 */
+  --sl-color-black: var(--color-dark);
+  --sl-sidebar-width: 320px;
+  --sl-color-hairline: color-mix(
+    in srgb,
+    var(--sl-color-white) 10%,
+    transparent
+  );
+  --sl-color-hairline-light:#252525;
+}
+
+/* Light mode colors. */
+:root[data-theme="light"] {
+  --sl-color-accent-low: color-mix(
+    in srgb,
+    var(--color-lightmode-primary),
+    #fff 70%
+  );
+  --sl-color-accent: var(--color-lightmode-primary);
+  --sl-color-accent-high: color-mix(
+    in srgb,
+    var(--color-lightmode-primary),
+    #000 90%
+  );
+  /* color-lightmode-light: #181818 */
+  --sl-color-white: var(--color-lightmode-light);
+  --sl-color-gray-1: color-mix(
+    in srgb,
+    var(--color-lightmode-dark) 15%,
+    var(--color-lightmode-light) 85%
+  ); /* #272727 */
+  --sl-color-gray-2: color-mix(
+    in srgb,
+    var(--color-lightmode-dark) 22%,
+    var(--color-lightmode-light) 78%
+  ); /* #383838 */
+  --sl-color-gray-3: color-mix(
+    in srgb,
+    var(--color-lightmode-dark) 35%,
+    var(--color-lightmode-light) 65%
+  ); /* #585858 */
+  --sl-color-gray-4: color-mix(
+    in srgb,
+    var(--color-lightmode-dark) 55%,
+    var(--color-lightmode-light) 45%
+  ); /* #8b8b8b */
+  --sl-color-gray-5: color-mix(
+    in srgb,
+    var(--color-lightmode-dark) 76%,
+    var(--color-lightmode-light) 24%
+  ); /* #c2c2c2 */
+  --sl-color-gray-6: color-mix(
+    in srgb,
+    var(--color-lightmode-dark) 94%,
+    var(--color-lightmode-light) 6%
+  ); /* #eeeeee */
+  --sl-color-gray-7: color-mix(
+    in srgb,
+    var(--color-lightmode-dark) 96%,
+    var(--color-lightmode-light) 4%
+  ); /* #f6f6f6 */
+
+
+  --sl-color-black: var(--color-lightmode-dark);
+}
+
+@theme {
+  --color-primary-gradient: linear-gradient(
+    135deg,
+    #2d2fa0 0%,
+    var(--color-primary) 55%,
+    #9b8fff 100%
+  );
+}
+
+@import "./base.css";
+@import "./navigation.css";
+@import "./components.css";
+@import "./button.css";
+
+/* ================================================================
+   ANIMATIONS & TRANSITIONS
+   ================================================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ---- Scroll-triggered animation base ---- */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-animate="fade"] {
+  transform: none;
+}
+
+[data-animate="scale"] {
+  transform: scale(0.95);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-animate="left"] {
+  transform: translateX(-24px);
+}
+
+[data-animate].in-view,
+[data-animate="fade"].in-view,
+[data-animate="scale"].in-view,
+[data-animate="left"].in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Stagger children ---- */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-stagger].in-view > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0ms; }
+[data-stagger].in-view > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 90ms; }
+[data-stagger].in-view > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 180ms; }
+[data-stagger].in-view > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 270ms; }
+[data-stagger].in-view > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 360ms; }
+[data-stagger].in-view > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 450ms; }
+
+/* ---- Hero entry animations (above the fold, play on load) ---- */
+.hero-animate-title {
+  animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.hero-animate-tagline {
+  animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+.hero-animate-search {
+  animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+}
+
+/* ---- Global hover/focus transitions ---- */
+a, button {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ---- Accent glow on primary elements ---- */
+.btn-primary,
+[class*="btn"][class*="primary"] {
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+.btn-primary:hover,
+[class*="btn"][class*="primary"]:hover {
+  box-shadow: 0 0 28px color-mix(in srgb, var(--color-primary) 40%, transparent);
+  transform: translateY(-1px);
+}
+
+/* ---- Card hover lift ---- */
+.card-hover {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+/* ---- Page transition base ---- */
+::view-transition-old(root) {
+  animation: fadeIn 0.15s ease-out reverse;
+}
+::view-transition-new(root) {
+  animation: fadeIn 0.25s ease-out;
+}
+

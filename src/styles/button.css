@@ -1,0 +1,43 @@
+.btn {
+  @apply inline-block no-underline px-5 py-2 font-medium capitalize;
+  transition: color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease, transform 0.2s ease, border-color 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--color-primary-gradient);
+  @apply text-white rounded-xl py-3;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline-primary {
+  @apply relative rounded-xl py-3 px-6 border-none;
+  color: var(--sl-color-white);
+}
+.btn-outline-primary:hover {
+  background: var(--color-primary-gradient);
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+.btn-outline-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: var(--color-primary-gradient);
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}

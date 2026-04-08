@@ -1,0 +1,100 @@
+{
+  "main": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "Documentation",
+      "url": "/getting-started/introduction/overview/"
+    },
+    {
+      "name": "Reference",
+      "url": "",
+      "hasChildren": true,
+      "children": [
+        {
+          "name": "Configuration",
+          "url": "/reference/configuration/"
+        },
+        {
+          "name": "Plugin Reference",
+          "url": "/reference/plugin/"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "community": {
+      "title": "Community",
+      "links": [
+        {
+          "name": "GitHub Discussions",
+          "url": "https://github.com/themefisher/dockit/discussions"
+        },
+        {
+          "name": "Discord",
+          "url": "/"
+        },
+        {
+          "name": "Twitter / X",
+          "url": "/"
+        },
+        {
+          "name": "Contributing",
+          "url": "/"
+        }
+      ]
+    },
+    "help_links": {
+      "title": "Resources",
+      "links": [
+        {
+          "name": "Getting Started",
+          "url": "/getting-started/introduction/overview/"
+        },
+        {
+          "name": "Privacy Policy",
+          "url": "/privacy-policy"
+        },
+        {
+          "name": "Terms of Service",
+          "url": "/terms-conditions"
+        },
+        {
+          "name": "About",
+          "url": "/about"
+        },
+        {
+          "name": "Changelog",
+          "url": "/"
+        }
+      ]
+    },
+    "company": {
+      "title": "Platform",
+      "links": [
+        {
+          "name": "Feature Overview",
+          "url": "/"
+        },
+        {
+          "name": "Theme Gallery",
+          "url": "/"
+        },
+        {
+          "name": "Best Practices",
+          "url": "/"
+        },
+        {
+          "name": "Performance Tips",
+          "url": "/"
+        },
+        {
+          "name": "Migration Guide",
+          "url": "/"
+        }
+      ]
+    }
+  }
+}

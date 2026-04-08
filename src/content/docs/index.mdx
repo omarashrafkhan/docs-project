@@ -1,0 +1,267 @@
+---
+title: Nexus — Documentation Platform for Engineering Teams
+description: Ship documentation that keeps up with your product. Fast, organized, and built for modern dev workflows.
+template: splash
+hero:
+  title: |
+    Ship docs <span data-icon-path='hero-icon.svg'></span> teams
+    <span class="light-text">actually use</span>
+  tagline: One platform to write, organize, and maintain technical documentation — from API reference to release notes.
+---
+
+import Section from "~/components/Section.astro";
+import Card from "~/components/user-components/NewCard.astro";
+import Grid from "~/components/user-components/Grid.astro";
+
+<Section title="Everything you need
+<span class='light-text'>to ship great docs</span>" description="Nexus handles the structure so your team can focus on writing, not configuration.">
+
+<Grid columns={4}>
+  <Card title="Structured & organized" icon="substack" iconColor="#FF8585">
+    Sidebar navigation, breadcrumbs, and versioning — all managed through simple config files your team controls.
+  </Card>
+  <Card title="Sub-second load times" icon="seti:vite" iconColor="#7BE1A4">
+    Zero-JS by default with selective hydration. Pages load instantly, even on slow connections.
+  </Card>
+
+<Card title="Full-text search" icon="seti:code-search" iconColor="#FFD97B">
+  Built-in search that indexes your entire documentation set — no external service required out of the box.
+</Card>
+<Card title="Fully themeable" icon="seti:config" iconColor="#979BFF">
+  Override any component, swap colors system-wide through a single config file, and ship your own brand.
+</Card>
+
+</Grid>
+</Section>
+
+import HeroTabs from "~/components/HeroTabs.astro";
+import HeroTabsItem from "~/components/HeroTabsItem.astro";
+
+<Section
+  title="Up and running <span class='light-text'>in under five minutes</span>"
+  description="Nexus gets out of your way so your team can start writing on day one."
+>
+  <HeroTabs>
+    <HeroTabsItem
+      title="Clone and install"
+      subtitle="Fork the repo, run the install command, and the dev server is live."
+      number={1}
+      image="/src/assets/step-1.png"
+      imageAlt="Step 1 — Clone and install"
+    />
+    <HeroTabsItem
+      title="Configure your workspace"
+      subtitle="Drop your sidebar structure, nav links, and brand tokens into the config files."
+      number={2}
+      image="/src/assets/step-2.png"
+      imageAlt="Step 2 — Configure"
+    />
+    <HeroTabsItem
+      title="Write and publish"
+      subtitle="Create .md or .mdx files, commit, and your docs deploy automatically on push."
+      number={3}
+      image="/src/assets/step-3.png"
+      imageAlt="Step 3 — Write and publish"
+    />
+  </HeroTabs>
+</Section>
+
+import ListCard from "~/components/user-components/ListCard.astro";
+import LinkButton from "~/components/LinkButton.astro";
+
+<Section title="Deep-dive into <span class='light-text'>every capability</span>" description="Reference docs, guides, and examples for every part of the platform.">
+
+<Grid columns={3}>
+<ListCard title="UI Components" imageIcon="/src/assets/element.svg" number="15">
+- [Buttons & Call-to-actions](/contents/components/using-components/)
+- [Navigation & Breadcrumbs](/contents/components/using-components/)
+- [Cards & Panels](/contents/components/using-components/)
+- [Tabs & Accordions](/contents/components/using-components/)
+- [Forms & Input Fields](/contents/components/using-components/)
+- [Tables & Data Grids](/contents/components/using-components/)
+
+<LinkButton href="/contents/components/using-components/" variant="text" className="mt-6 mb-8 ml-4">Browse components</LinkButton>
+</ListCard>
+
+<ListCard title="Content Authoring" imageIcon="/src/assets/content.svg" number="18">
+- Markdown & MDX support
+- Live code examples
+- Inline API reference blocks
+- Step-by-step tutorial layout
+- Callouts, warnings, and notes
+- Reusable content snippets
+
+<LinkButton href="/contents/editing/add-new-doc/" variant="text" className="mt-6 mb-8 ml-4">Authoring guide</LinkButton>
+</ListCard>
+
+<ListCard title="Page Layouts" imageIcon="/src/assets/layouts.svg" number="8">
+- Landing page with hero
+- Full-width documentation
+- Sidebar + TOC two-column
+- API reference listing
+- Changelog timeline
+- Custom error pages
+
+<LinkButton href="/getting-started/introduction/overview/" variant="text" className="mt-6 mb-8 ml-4">See layouts</LinkButton>
+</ListCard>
+</Grid>
+
+<Grid columns={3}>
+
+<ListCard title="Code Blocks" imageIcon="/src/assets/code-block.svg" number="10" image="/src/assets/code-image.png">
+
+- Syntax highlighting for 100+ languages
+- Line-level annotations
+- One-click copy
+- Language badges
+- Diff views
+- Filename captions
+
+<LinkButton
+  href="/getting-started/introduction/overview/"
+  variant="text"
+  className="mt-6 mb-8 ml-4"
+>
+  Code block docs
+</LinkButton>
+
+</ListCard>
+
+<ListCard title="Changelog & Versions" imageIcon="/src/assets/changelogs.svg" number="25">
+
+- Semantic release notes
+- Feature flags & flags history
+- Breaking change callouts
+- Migration path guides
+- Deprecated API notices
+- Archived version access
+
+<LinkButton
+  href="/getting-started/introduction/overview/"
+  variant="text"
+  className="mt-6 mb-8 ml-4"
+>
+  Versioning guide
+</LinkButton>
+
+</ListCard>
+
+</Grid>
+ 
+</Section>
+
+
+
+import ThemeDemo from "~/components/ThemeDemo.astro";
+
+<Section
+  title="Dark and light mode <span class='light-text'>out of the box</span>"
+  description="System-aware theme detection with a manual toggle. Zero flash on load."
+>
+
+<ThemeDemo
+  darkImage="/src/assets/darkmode-demo.png"
+  lightImage="/src/assets/lightmode-demo.png"
+/>
+
+</Section>
+
+import AccordionContainer from "~/components/AccordionContainer.astro";
+import Accordion from "~/components/Accordion.astro";
+
+<Section
+  title="Common questions <span class='light-text'>answered upfront</span>"
+  description="Straight answers to what teams ask before adopting a new documentation tool."
+>
+
+<AccordionContainer tabList={
+  [
+    {
+      type: 'basic',
+      title: 'Getting Started',
+      subtitle:'First steps and setup questions.',
+      icon: "rocket"
+    },
+    {
+      type: 'setting',
+      title: 'Configuration',
+      subtitle:'Customizing Nexus for your stack.',
+      icon: "settings"
+    },
+    {
+      type: 'help',
+      title: 'Support & Deployment',
+      subtitle:'Hosting, CI/CD, and getting help.',
+      icon: "support"
+    }
+]
+}>
+
+<Accordion
+  question="How do I add a new documentation page?"
+  answer="Create an .md or .mdx file inside src/content/docs/ and it will automatically appear in the build. Add it to sidebar.json to include it in navigation."
+  type="basic"
+/>
+<Accordion
+  question="What are the system requirements?"
+  answer="Node.js 18+ is required. Nexus works on macOS, Linux, and Windows and deploys to any static hosting platform including Netlify, Vercel, and Cloudflare Pages."
+  type="basic"
+/>
+<Accordion
+  question="Can I use Nexus for private internal docs?"
+  answer="Yes. Deploy behind your company's authentication layer or use Netlify's password protection for a quick private setup."
+  type="basic"
+/>
+<Accordion
+  question="Is internationalization supported?"
+  answer="Yes, Nexus supports multiple locales via Astro Starlight's i18n system. Drop translated content into locale subdirectories and configure locales in the config."
+  type="basic"
+/>
+
+<Accordion
+  question="How do I change the primary color?"
+  answer="Open src/config/theme.json and update the primary value under colors. The change propagates across all interactive elements, buttons, and accents automatically."
+  type="setting"
+/>
+<Accordion
+  question="Can I override individual components?"
+  answer="Yes. Every Starlight component can be swapped with your own version via the components map in astro.config.mjs. Your overrides live in src/components/override-components/."
+  type="setting"
+/>
+<Accordion
+  question="How do I add custom navigation items?"
+  answer="Edit src/config/menu.en.json to add top-level nav links or dropdown menus. For sidebar entries, update src/config/sidebar.json."
+  type="setting"
+/>
+<Accordion
+  question="Can I add custom JavaScript to a page?"
+  answer="Yes. Use a script tag inside any .astro or .mdx file. For global scripts, add them to Head.astro in the override-components folder."
+  type="setting"
+/>
+
+<Accordion
+  question="Where should I deploy Nexus?"
+  answer="Any platform that supports static site exports works — Netlify, Vercel, Cloudflare Pages, or GitHub Pages. A netlify.toml is already included in the repo."
+  type="help"
+/>
+<Accordion
+  question="How do I report a bug or request a feature?"
+  answer="Open an issue on GitHub with a clear description and reproduction steps. For security disclosures, use the private security advisory flow."
+  type="help"
+/>
+<Accordion
+  question="Is there a community or forum?"
+  answer="GitHub Discussions is the primary place for questions, ideas, and showcases. A Discord server is linked in the footer for real-time conversations."
+  type="help"
+/>
+
+</AccordionContainer>
+
+</Section>
+
+
+
+
+
+
+
